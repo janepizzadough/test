@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kitchen For Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/index.css">
+  
+</head>
+<body>
+
+ <nav class="navbar" role="navigation" aria-label="Main">
+  <!-- Logo -->
+  <div class="logo">
+    <img src="images/logo.png" alt="Kitchen For Life logo">
+  </div>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger" aria-label="Toggle menu" aria-controls="primary-menu" aria-expanded="false">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <!-- Menu -->
+  <div id="primary-menu" class="menu" role="menubar">
+    <div class="menu-item"><a href="index.html" role="menuitem" class="active">Home</a></div>
+    <div class="menu-item"><a href="#" role="menuitem">About</a></div>
+    <div class="menu-item has-dropdown">
+      <a href="services.html" class="dropdown-toggle" role="menuitem" aria-haspopup="true" aria-expanded="false">Services</a>
+      <div class="dropdown" role="menu">
+        <div class="dropdown-inner">
+          <div class="dropdown-column">
+            <h4>What We Offer</h4>
+            <a href="#">Kitchens</a>
+            <a href="#">Wardrobes</a>
+            <a href="#">Vanity Cabinets</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item"><a href="#" role="menuitem">Gallery</a></div>
+        <div><a href="#" role="menuitem" class="contact-btn">Contact</a></div>
+    
+
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        Looking For Your New <br>Kitchen?
+      </h1>
+
+      <div class="hero-box">
+        <p class="hero-line">Designed for life.</p>
+        <p class="hero-line">Built to inspire</p>
+        <button class="hero-btn">Explore Now</button>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <img src="images/background image2.png" alt="Minimal kitchen interior" />
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== Kitchen4Life Stats Hero (drop under your navbar) ===== -->
+<section class="k4l-hero">
+  <div class="k4l-stage">
+
+    <!-- floating image boxes -->
+    <img class="k4l-photo tl" src="images/kitchen1.png" alt="">
+    <img class="k4l-photo tr" src="images/kitchen2.png" alt="">
+    <img class="k4l-photo bl" src="images/kitchen3.png" alt="">
+    <img class="k4l-photo br" src="images/kitchen4.png" alt="">
+
+    <!-- stats around logo -->
+    <div class="k4l-stat left">
+      <div class="num" data-target="1000">+</div>
+      <div class="label">Projects</div>
+    </div>
+
+    <div class="k4l-stat top">
+      <div class="num" data-target="600">+</div>
+      <div class="label">Clients</div>
+    </div>
+
+    <div class="k4l-stat right">
+      <div class="num" data-target="1000">+</div>
+      <div class="label">Projects</div>
+    </div>
+
+    <!-- wordmark IMAGE (center) -->
+    <img class="k4l-wordmark" src="images/logo.png" alt="kitchenforlife">
+
+    <!-- sub + cta -->
+    <p class="k4l-sub">Explore More About Us</p>
+    <a class="k4l-btn" href="#about">About Us</a>
+  </div>
+</section>
+
+<script>
+  const k4lHero = document.querySelector('.k4l-hero');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target); // runs only once
+      }
+    });
+  }, { threshold: 0.2 });
+
+  if (k4lHero) observer.observe(k4lHero);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const section = document.querySelector(".k4l-hero");
+    if (!section) return;
+
+    const nums = section.querySelectorAll(".k4l-stat .num");
+    if (!nums.length) return;
+
+    // Helper: format with thousands
+    const fmt = (n) => n.toLocaleString();
+
+    // Parse target from either data-target or existing text (handles commas / +)
+    function getTarget(el) {
+      const attr = el.getAttribute("data-target");
+      if (attr && !isNaN(+attr)) return +attr;
+
+      // fallback: extract digits from existing text like "1,000+"
+      const digits = (el.textContent || "").replace(/[^\d]/g, "");
+      return digits ? +digits : 0;
+    }
+
+    // Remember if a "+" suffix should be shown
+    function wantsPlus(el) {
+      if (el.hasAttribute("data-plus")) return el.getAttribute("data-plus") !== "false";
+      return /\+/.test(el.textContent || "");
+    }
+
+    // Animate a single counter
+    function countUp(el, target, duration = 1500) {
+      const keepPlus = wantsPlus(el);
+      const start = 0;
+      let startTime = null;
+
+      // easeOutCubic
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+      function tick(ts) {
+        if (!startTime) startTime = ts;
+        const p = Math.min((ts - startTime) / duration, 1);
+        const val = Math.floor(start + (target - start) * ease(p));
+        el.textContent = fmt(val) + (keepPlus ? "+" : "");
+        if (p < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          // Snap to exact target at the end
+          el.textContent = fmt(target) + (keepPlus ? "+" : "");
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Prepare numbers (optional: start from 0 visually)
+    nums.forEach((el) => {
+      // if you want to start at "0" before reveal:
+      const keepPlus = wantsPlus(el);
+      el.textContent = "0" + (keepPlus ? "+" : "");
+    });
+
+    // Observe and trigger once
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add("in-view");
+            nums.forEach((el) => countUp(el, getTarget(el), 1500));
+            obs.unobserve(section);
+          }
+        });
+      },
+      { threshold: 0.15 } // a bit more forgiving
+    );
+
+    obs.observe(section);
+  });
+
+    (function(){
+    const body = document.body;
+    const burger = document.querySelector('.hamburger');
+    const menu = document.getElementById('primary-menu');
+
+    // Toggle whole menu
+    burger.addEventListener('click', () => {
+      const open = body.classList.toggle('nav-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+
+    // Close on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+        body.classList.remove('nav-open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Mobile accordion for dropdowns
+    const mq = window.matchMedia('(max-width: 850px)');
+    menu.addEventListener('click', (e) => {
+      const toggle = e.target.closest('.dropdown-toggle');
+      if (!toggle) return;
+
+      if (mq.matches) {
+        e.preventDefault();
+        const item = toggle.closest('.has-dropdown');
+        const expanded = item.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', expanded);
+      }
+    });
+
+    // Optional: close menu when clicking outside (mobile)
+    document.addEventListener('click', (e) => {
+      if (!mq.matches) return;
+      if (!menu.contains(e.target) && !burger.contains(e.target)) {
+        if (document.body.classList.contains('nav-open')) {
+          document.body.classList.remove('nav-open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

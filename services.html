@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services · Kitchen For Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/services.css">
+</head>
+<body>
+
+  <!-- Navbar (reuse exactly) -->
+<nav class="navbar" role="navigation" aria-label="Main">
+  <!-- Logo -->
+  <div class="logo">
+    <img src="images/KFL - Logo.png" alt="Kitchen For Life logo">
+  </div>
+
+  <!-- Hamburger (mobile only) -->
+  <button class="hamburger" aria-label="Toggle menu" aria-controls="primary-menu" aria-expanded="false">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+
+  <!-- Menu -->
+  <div id="primary-menu" class="menu" role="menubar">
+    <div class="menu-item"><a href="index.html" role="menuitem" class="active">Home</a></div>
+    <div class="menu-item"><a href="#" role="menuitem">About</a></div>
+    <div class="menu-item has-dropdown">
+      <a href="services.html" class="dropdown-toggle" role="menuitem" aria-haspopup="true" aria-expanded="false">Services</a>
+      <div class="dropdown" role="menu">
+        <div class="dropdown-inner">
+          <div class="dropdown-column">
+            <h4>What We Offer</h4>
+            <a href="#">Kitchens</a>
+            <a href="#">Wardrobes</a>
+            <a href="#">Vanity Cabinets</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-item"><a href="#" role="menuitem">Gallery</a></div>
+        <div><a href="#" role="menuitem" class="contact-btn">Contact</a></div>
+    
+
+
+  </div>
+</nav>
+
+  <!-- === KEEPING THIS HERO EXACTLY === -->
+  <section class="services-hero">
+    <div class="services-hero__inner">
+      <br>
+      <h1 class="services-hero__title">Design. Build. Install.</h1>
+      <br>
+      <p class="services-hero__sub">
+        From concept to completion — premium kitchens, wardrobes, and vanities tailored to your space.
+      </p>
+      <br>
+    </div>
+  </section>
+
+  <!-- What we make (3 products) -->
+  <section class="svc-products" aria-label="Our Products">
+    <div class="svc-products__grid">
+      <!-- Kitchens -->
+      <article class="svc-product" id="kitchens">
+        <div class="svc-product__media">
+          <img src="images/k2.png" alt="Bespoke modern kitchen">
+        </div>
+        <div class="svc-product__body">
+          <h3 class="svc-product__title">Kitchens</h3>
+          <p class="svc-product__text">
+            Functional, minimal or classic — we design around your lifestyle: workflow, storage, lighting, and appliances.
+          </p>
+          <div class="svc-product__links">
+            <a class="pill pill--dark" href="contact.html">View Catalog</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Vanities -->
+      <article class="svc-product" id="vanities">
+        <div class="svc-product__media">
+          <img src="images/v1.png" alt="Minimal vanity cabinet">
+        </div>
+        <div class="svc-product__body">
+          <h3 class="svc-product__title">Vanity Cabinets</h3>
+          <p class="svc-product__text">
+            Moisture-resistant materials, smart compartments, and a clean aesthetic to elevate your bathroom.
+          </p>
+          <div class="svc-product__links">
+            <a class="pill pill--dark" href="contact.html">View Catalog</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Wardrobes -->
+      <article class="svc-product" id="wardrobes">
+        <div class="svc-product__media">
+          <img src="images/w1.png" alt="Built-in wardrobe solution">
+        </div>
+        <div class="svc-product__body">
+          <h3 class="svc-product__title">Wardrobes</h3>
+          <p class="svc-product__text">
+            Built-in or freestanding systems with configurable interiors — maximize space and keep everything in reach.
+          </p>
+          <div class="svc-product__links">
+            <a class="pill pill--dark" href="contact.html">View Catalog</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- A→Z process (how we work) -->
+  <section class="svc-process" aria-label="Our Process">
+    <h2 class="svc-section-title">We Handle It All</h2>
+    <ol class="svc-steps">
+      <li class="svc-step">
+        <span class="svc-step__icon"><i class="fa-solid fa-handshake"></i></span>
+        <h3>Consultation</h3>
+        <p>We listen to your needs, take measurements, and discuss budget, styles, and appliances.</p>
+      </li>
+      <li class="svc-step">
+        <span class="svc-step__icon"><i class="fa-solid fa-cube"></i></span>
+        <h3>Realistic 3D Design</h3>
+        <p>We create a high-fidelity 3D model so you can visualize materials, colors, and functionality.</p>
+      </li>
+      <li class="svc-step">
+        <span class="svc-step__icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+        <h3>Final Specs & Quote</h3>
+        <p>You approve drawings, finishes, and hardware. We finalize timelines and pricing.</p>
+      </li>
+      <li class="svc-step">
+        <span class="svc-step__icon"><i class="fa-solid fa-industry"></i></span>
+        <h3>Manufacturing (Abroad)</h3>
+        <p>Your order goes to our trusted suppliers outside Bahrain for precision manufacturing.</p>
+      </li>
+      <li class="svc-step">
+        <span class="svc-step__icon"><i class="fa-solid fa-ship"></i></span>
+        <h3>Shipping & Logistics</h3>
+        <p>We manage logistics and customs, tracking your order end-to-end until delivery in Bahrain.</p>
+      </li>
+      <li class="svc-step">
+        <span class="svc-step__icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+        <h3>Installation & Handover</h3>
+        <p>Our installers assemble, align, and finish on site — then we walk you through care & after-service.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Featured work teaser (pushes to Gallery) -->
+  <section class="svc-featured" aria-label="Featured Projects">
+    <div class="svc-featured__head">
+      <h2 class="svc-section-title">Recent Work</h2>
+      <a class="pill" href="gallery.html">Browse Full Gallery</a>
+    </div>
+
+    <div class="svc-featured__grid">
+      <a class="svc-shot" href="gallery.html#kitchens">
+        <img src="images/feat-kitchen.jpg" alt="Contemporary kitchen project">
+        <span class="svc-shot__label">Kitchens</span>
+      </a>
+      <a class="svc-shot" href="gallery.html#vanities">
+        <img src="images/feat-vanity.jpg" alt="Vanity cabinet project">
+        <span class="svc-shot__label">Vanities</span>
+      </a>
+      <a class="svc-shot" href="gallery.html#wardrobes">
+        <img src="images/feat-wardrobe.jpg" alt="Wardrobe project">
+        <span class="svc-shot__label">Wardrobes</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact-first CTA -->
+  <section class="svc-cta" aria-label="Contact">
+    <div class="svc-cta__box">
+      <h2>Ready to start? Share your space and moodboard.</h2>
+      <p>We’ll reply with a design timeslot and what to prepare for the meeting.</p>
+      <div class="svc-cta__actions">
+        <a class="pill pill--dark" href="contact.html"><i class="fa-regular fa-calendar-check"></i> Book a Consultation</a>
+        <a class="pill" href="tel:+97300000000"><i class="fa-solid fa-phone"></i> Call Us</a>
+        <a class="pill" href="mailto:hello@example.com"><i class="fa-regular fa-envelope"></i> Email</a>
+        <!-- Optional: WhatsApp deep link -->
+        <!-- <a class="pill" href="https://wa.me/973XXXXXXXX"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick FAQs (shipping abroad etc.) -->
+  <section class="svc-faq" aria-label="FAQs">
+    <h2 class="svc-section-title">FAQs</h2>
+    <div class="faq">
+      <details>
+        <summary>How long does the full process take?</summary>
+        <p>Typical kitchens run 4–8 weeks from final approval to installation, depending on scope and supplier capacity.</p>
+      </details>
+      <details>
+        <summary>Do you handle shipping and customs from suppliers abroad?</summary>
+        <p>Yes. We coordinate manufacturing, shipping, and customs so everything arrives in Bahrain ready to install.</p>
+      </details>
+      <details>
+        <summary>Can you work with my existing appliances or layout?</summary>
+        <p>Absolutely. We’ll design around existing services and appliances where it makes sense — or propose upgrades.</p>
+      </details>
+      <details>
+        <summary>What should I bring to the first meeting?</summary>
+        <p>Approximate dimensions, inspiration photos, and any appliance preferences (brand/sizes). We’ll handle the rest.</p>
+      </details>
+    </div>
+  </section>
+  <script>
+ (function(){
+    const body = document.body;
+    const burger = document.querySelector('.hamburger');
+    const menu = document.getElementById('primary-menu');
+
+    // Toggle whole menu
+    burger.addEventListener('click', () => {
+      const open = body.classList.toggle('nav-open');
+      burger.setAttribute('aria-expanded', open);
+    });
+
+    // Close on ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && body.classList.contains('nav-open')) {
+        body.classList.remove('nav-open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Mobile accordion for dropdowns
+    const mq = window.matchMedia('(max-width: 850px)');
+    menu.addEventListener('click', (e) => {
+      const toggle = e.target.closest('.dropdown-toggle');
+      if (!toggle) return;
+
+      if (mq.matches) {
+        e.preventDefault();
+        const item = toggle.closest('.has-dropdown');
+        const expanded = item.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', expanded);
+      }
+    });
+
+    // Optional: close menu when clicking outside (mobile)
+    document.addEventListener('click', (e) => {
+      if (!mq.matches) return;
+      if (!menu.contains(e.target) && !burger.contains(e.target)) {
+        if (document.body.classList.contains('nav-open')) {
+          document.body.classList.remove('nav-open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+/* =========================
+   Reset & Base
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root{
+  --bg:#f6f6f6;
+  --text:#0f0f10;
+  --muted:#5e5e60;
+  --card:#ffffff;
+  --accent:#b75255;            /* used for hovers */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =========================
+   Navbar
+========================= */
+.navbar {
+  background: #fff;
+  width: 90%;
+  max-width: 1500px;
+  margin: 40px auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 24px;
+  border-radius: 40px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 100;
+  gap: 0;
+}
+/* Active menu link */
+.menu-item > a.active {
+  background: #5397b6;
+  color: #fff;
+}
+/* Logo (left) */
+.navbar .logo img { height: 30px;
+    margin-top: 11px;
+}
+
+/* Menu (right of logo) */
+.menu {
+  display: flex;
+  gap: 24px;
+  position: relative;
+  margin-left: auto;           /* pushes to the right */
+}
+
+.menu-item { position: relative; }
+.menu-item > a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background 0.3s, color 0.3s;
+}
+.menu-item > a:hover { background: #5397b6; color: #fff; }
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  min-width: 250px;
+  margin-top: 25px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+.menu-item.has-dropdown:hover .dropdown {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.dropdown-inner { display: flex; gap: 60px; }
+.dropdown-column { display: flex; flex-direction: column; gap: 10px; }
+.dropdown-column h4 { font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+.dropdown-column a { text-decoration: none; color: #555; font-size: 14px; transition: color .2s; }
+.dropdown-column a:hover { color: #000; }
+
+/* Contact button */
+.right {
+  display: flex;
+  align-items: center;
+  margin-left: 24px;
+}
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle; /* keeps inline alignment */
+  background: none;
+  border: 1px solid #000;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background .3s, color .3s, border-color .3s;
+  color: #000;
+  text-decoration: none;
+}
+.contact-btn:hover { background: #b75255; color: white; border-color: var(--accent); text-decoration: none; }
+.menu, .navbar {
+  display: flex;
+  align-items: center;
+}
+
+
+
+/* Responsive navbar */
+@media (max-width: 850px) {
+  .menu { display: none; }
+  .right { margin-left: auto; }
+}
+
+/* =========================
+   Hamburger button
+========================= */
+.hamburger{
+  display:none;
+  margin-left:auto;
+  width:44px; height:44px;
+  border:none; background:transparent; cursor:pointer;
+  border-radius:12px;
+  position:relative;
+}
+.hamburger:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+.hamburger .bar{
+  position:absolute; left:10px; right:10px; height:2px; background:#111;
+  transition:transform .25s ease, opacity .2s ease, top .25s ease;
+}
+.hamburger .bar:nth-child(1){ top:14px; }
+.hamburger .bar:nth-child(2){ top:21px; }
+.hamburger .bar:nth-child(3){ top:28px; }
+
+/* X state */
+.nav-open .hamburger .bar:nth-child(1){ top:21px; transform:rotate(45deg); }
+.nav-open .hamburger .bar:nth-child(2){ opacity:0; }
+.nav-open .hamburger .bar:nth-child(3){ top:21px; transform:rotate(-45deg); }
+
+/* =========================
+   Mobile menu panel
+========================= */
+.menu-cta{ margin-left:auto; } /* keeps Contact at end on desktop */
+
+@media (max-width: 600px){
+  .hamburger{ display:block; }
+  /* turn the menu into a panel under the navbar */
+  .menu{
+    position:absolute;
+    top:100%; left:0; right:0;
+    width:100%;
+    background:#fff;
+    border-radius:24px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.12);
+    padding:14px;
+    margin:10px 0 0 0;
+    display:none;               /* hidden by default on mobile */
+    flex-direction:column;
+    gap:6px;
+    z-index:99;
+  }
+  /* show when nav-open */
+  .nav-open .menu{ display:flex; }
+
+  /* menu items become full-width pills */
+  .menu-item > a{
+    display:block;
+    padding:12px 14px;
+    border-radius:14px;
+  }
+
+  /* Contact button sits as its own row */
+  .menu-cta{ margin:6px 0 2px 0; display:block; }
+  .menu-cta .contact-btn{ width:100%; }
+
+  /* Dropdowns act like accordions on mobile */
+  .menu-item.has-dropdown .dropdown{
+    position:static;
+    margin:6px 0 0 0;
+    box-shadow:none;
+    border-radius:16px;
+    padding:10px 12px;
+    background:#fafafa;
+    display:none;               /* collapsed by default */
+    opacity:1; visibility:visible; transform:none; /* kill hover animation constraints */
+  }
+  .menu-item.has-dropdown.open .dropdown{ display:block; }
+
+  /* prevent hover-only open on mobile */
+  .menu-item.has-dropdown:hover .dropdown{ display:none; }
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  margin: 32px auto 0;
+  width: 90%;
+  max-width: 1500px;
+  text-align: left;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* === Top row: text left, box right === */
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Heading */
+.hero-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-size: 90px;
+  max-width: 100%;
+}
+
+/* Black box */
+.hero-box {
+  background: #d6d6d6;
+  color: #000;
+  padding: 32px 40px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  min-width: 370px;
+}
+
+/* Lines inside box */
+.hero-line {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Button */
+.hero-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.hero-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Image banner */
+.hero-media {
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.08),
+    0 10px 25px rgba(0, 0, 0, 0.06);
+  width: 100%;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+  
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .hero-title {
+    max-width: 100%;
+  }
+  .hero-box {
+    width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-media img {
+    height: 360px;
+  }
+}
+
+/* On tablets/phones, stack and stretch */
+@media (max-width: 900px){
+  .hero-content{
+    flex-direction: column;
+    align-items: stretch;          /* make children fill width */
+    gap: 20px;
+  }
+  .hero-box{
+    width: 100%;
+    min-width: 0;                  /* ensure it can shrink */
+    text-align: center;
+    align-items: center;
+  }
+}
+
+/* Small phones: soften spacing and copy sizes */
+@media (max-width: 560px){
+  .hero-box{ padding: 20px 18px; }
+  .hero-line{ font-size: 14px; }
+}
+
+/* ✅ Move this OUT of any other @media (your previous one was nested and ignored) */
+@media (max-width: 500px){
+  .hero-title{ font-size: clamp(28px, 9vw, 50px); }
+}
+
+/* ====== Kitchen4Life Stats Hero ====== */
+.k4l-hero{
+  background:#f6f6f6;             /* light page bg from mock */
+  padding: 40px 16px 56px;
+}
+.k4l-stage{
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  height: 360px;  
+  margin-top: 70px;                 /* fixed stage so items can “float” */
+}
+
+/* ---- wordmark (IMAGE) ---- */
+.k4l-wordmark{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform: translate(-50%,-50%);
+  height: 120px;                    /* tune if your png is taller/shorter */
+  width: auto;
+  display:block;
+  margin-top: 60px;
+}
+
+/* ---- subtitle + button ---- */
+.k4l-sub{
+  position:absolute;
+  left:50%;
+  top: calc(50% + 60px);
+  transform: translateX(-50%);
+  font: 400 20px/1.3 Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#333;
+  text-align:center;
+    margin-top: 60px;
+}
+.k4l-btn{
+  position:absolute;
+  left:50%;
+  top: calc(50% + 120px);
+  transform: translateX(-50%);
+  display:inline-block;
+  padding: 15px 22px;
+  border-radius: 999px;
+  background:#111;
+  color:#fff;
+  font: 500 18px/1 Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  text-decoration:none;
+  transition: transform .15s ease, box-shadow .15s ease;
+    margin-top: 60px;
+}
+.k4l-btn:hover{ transform: translateX(-50%) translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.15); }
+
+/* ---- stats ---- */
+.k4l-stat{
+  position:absolute;
+  text-align:center;
+  transform: translate(-50%,-50%);
+}
+.k4l-stat .num{
+  font: 600 50px/1 Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#111;
+}
+.k4l-stat .label{
+  margin-top:6px;
+  font: 400 20px/1 Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#555;
+}
+
+/* positions to match the mock */
+.k4l-stat.top   { left:50%; top: 14%; }
+.k4l-stat.left  { left: 10%; top: 44%; }
+.k4l-stat.right { left: 85%; top: 35%; }
+.k4l-stat {
+  position: absolute;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  display: flex;              /* make sure items stack */
+  flex-direction: column;     /* vertical layout */
+  align-items: center;        /* center align text */
+}
+
+/* ---- floating image boxes ---- */
+.k4l-photo{
+  position:absolute;
+  width: 220px;                    /* desktop size */
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  background:#ddd;                 /* shows grey if no image yet */
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+}
+.k4l-photo.tl{ left: 26%; top: 24%; transform: translate(-50%,-50%); }
+.k4l-photo.tr{ left: 74%; top: 24%; transform: translate(-50%,-50%); }
+.k4l-photo.bl{ left: 16%; top: 78%; transform: translate(-50%,-50%); }
+.k4l-photo.br{ left: 85%; top: 80%; transform: translate(-50%,-50%); }
+
+/* ====== Responsive ====== */
+@media (max-width: 980px){
+  .k4l-stage{ height: 420px; }
+  .k4l-photo{ width: 190px; }
+  .k4l-stat .num{ font-size: 34px; }
+}
+
+@media (max-width: 720px){
+  /* Swap to stacked layout for clarity on phones */
+  .k4l-stage{
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .k4l-wordmark,
+  .k4l-sub,
+  .k4l-btn,
+  .k4l-stat,
+  .k4l-photo{ position: static; transform:none; }
+
+  .k4l-wordmark{
+    justify-self:center;
+    height: 48px;
+    margin: 10px 0 4px;
+    grid-column: 1 / -1;
+  }
+  .k4l-sub{
+    grid-column: 1 / -1;
+    justify-self:center;
+    margin-bottom: 6px;
+  }
+  .k4l-btn{
+    grid-column: 1 / -1;
+    justify-self:center;
+  }
+
+  /* stats row */
+  .k4l-stat.top{ grid-column: 1 / -1; justify-self:center; }
+  .k4l-stat.left{ justify-self:start; }
+  .k4l-stat.right{ justify-self:end; }
+
+  /* 2x2 image grid */
+  .k4l-photo{ width: 100%; aspect-ratio: 16/10; }
+  .k4l-photo.tl{ grid-column:1; }
+  .k4l-photo.tr{ grid-column:2; }
+  .k4l-photo.bl{ grid-column:1; }
+  .k4l-photo.br{ grid-column:2; }
+}
+
+@media (max-width: 420px){
+  .k4l-stage{ grid-template-columns: 1fr; }
+  .k4l-stat.left,
+  .k4l-stat.right{ justify-self:center; }
+  .k4l-photo.tr,
+  .k4l-photo.br{ grid-column: 1; }
+}
+
+/* ===== K4L mobile: hide photos + center stacked stats ===== */
+@media (max-width: 720px){
+  /* simplify the stage into a vertical stack */
+  .k4l-stage{
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+
+
+  }
+
+  @media (max-width: 500px){
+    .hero-title{
+      font-size: 50px;
+    }
+  }
+
+  /* hide all floating images on mobile */
+  .k4l-photo{ display: none !important; }
+
+  /* un-absolute center elements */
+  .k4l-wordmark,
+  .k4l-sub,
+  .k4l-btn,
+  .k4l-stat{
+    position: static;
+    transform: none;
+  }
+
+  /* keep the brand + CTA centered */
+  .k4l-wordmark{
+    height: 56px;
+    width: auto;
+    margin: 8px 0 2px;
+  }
+  .k4l-sub{ margin-bottom: -50px; text-align: center; }
+  .k4l-btn{ margin-bottom: 50px; }
+
+  /* stats: one per line, centered */
+  .k4l-stat{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* center num + label */
+    text-align: center;
+    padding: 8px 0;
+  }
+  .k4l-stat .num{ font-size: 36px; }
+  .k4l-stat .label{ font-size: 16px; }
+
+  /* order: Clients (top), Projects (left), Projects (right) */
+  .k4l-stat.top{ order: 1; }
+  .k4l-stat.left{ order: 2; }
+  .k4l-stat.right{ order: 3; }
+}
+
+
+/* =========================
+   Navbar Load Animation
+========================= */
+
+/* Initial hidden state */
+.navbar {
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: navbarFadeIn 0.8s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+/* Define the animation */
+@keyframes navbarFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Optional: individual item stagger animation */
+.menu-item,
+.logo,
+.right {
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+/* Slightly stagger each part for a premium feel */
+.logo { animation-delay: 0.3s; }
+.menu-item:nth-child(1) { animation-delay: 0.4s; }
+.menu-item:nth-child(2) { animation-delay: 0.5s; }
+.menu-item:nth-child(3) { animation-delay: 0.6s; }
+.menu-item:nth-child(4) { animation-delay: 0.7s; }
+.right { animation-delay: 0.8s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Hero Section Load Animation
+========================= */
+
+/* Start hidden to animate in */
+.hero {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroFadeIn 0.8s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animate inner elements */
+.hero-title,
+.hero-line,
+.hero-btn {
+  opacity: 0;
+  transform: translateX(-40px);
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+/* Stagger timings for elegance */
+.hero-title { animation-delay: 0.8s; }
+.hero-line:nth-child(1) { animation-delay: 1s; }
+.hero-line:nth-child(2) { animation-delay: 1.2s; }
+.hero-btn { animation-delay: 1.4s; }
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animate image from opposite side */
+.hero-media img {
+  opacity: 0;
+  transform: translateX(60px) scale(1.05);
+  animation: slideInRight 1s ease-out forwards;
+  animation-delay: 1s;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.hero-media img {
+  filter: blur(8px);
+  animation: slideInRight 1s ease-out forwards, unblur 0.8s ease-out 1s forwards;
+}
+
+@keyframes unblur {
+  from { filter: blur(8px); }
+  to { filter: blur(0); }
+}
+
+/* =========================
+   K4L Hero Simple Fade-Up
+========================= */
+
+.k4l-hero {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 2s ease-out, transform 1.5s ease-out;
+}
+
+/* when visible */
+.k4l-hero.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.k4l-stat .num {
+  font-size: 50px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.k4l-hero.in-view .k4l-stat .num {
+  color: #000;
+}
